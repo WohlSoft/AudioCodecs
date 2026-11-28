@@ -126,6 +126,7 @@ set(libgme_SRCS
     src/Spc_Cpu.cpp
     src/Spc_Dsp.cpp
     src/Spc_Emu.cpp
+    src/Sp2_Emu.cpp
     src/Spc_Filter.cpp
     src/Vgm_Emu.cpp
     src/Vgm_Emu_Impl.cpp
