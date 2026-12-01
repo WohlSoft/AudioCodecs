@@ -161,6 +161,10 @@ endif()
 # TODO: By unknown reason, it's not linkable, fix this, and then change default to OFF
 option(DISABLE_SSE_BUILD "Disable SSE on x86 architecture" ON)
 
+if(DISABLE_SSE_BUILD)
+    add_definitions(-DOPUS_DISABLE_SSE_BUILD)
+endif()
+
 check_include_files(alloca.h HAVE_ALLOCA_H)
 if(HAVE_ALLOCA_H)
     add_definitions(-DUSE_ALLOCA=1)
@@ -593,7 +597,7 @@ if(FLOAT_POINT)
     )
 endif()
 
-if(OPUS_X86_ARCHITECTURE)
+if(OPUS_X86_ARCHITECTURE AND NOT DISABLE_SSE_BUILD)
     if(HAVE_SSE OR MSVC)
         list(APPEND OPUS_SRC
             celt/x86/x86cpu.c

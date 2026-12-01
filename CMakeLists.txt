@@ -1,4 +1,9 @@
 cmake_minimum_required(VERSION 3.2...3.10)
+
+if(POLICY CMP0091) # Allow specifying MSVC runtime as static
+    cmake_policy(SET CMP0091 NEW)
+endif()
+
 project(AudioCodecs VERSION 1.0.0 LANGUAGES C CXX)
 
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)

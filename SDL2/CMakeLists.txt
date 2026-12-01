@@ -1984,6 +1984,9 @@ elseif(WINDOWS)
   # Libraries for Win32 native and MinGW
   if(NOT WINDOWS_STORE)
     list(APPEND EXTRA_LIBS kernel32 user32 gdi32 winmm imm32 ole32 oleaut32 version uuid advapi32 setupapi shell32)
+    if(SDL_FORCE_STATIC_VCRT)
+      list(APPEND EXTRA_LIBS ucrt)
+    endif()
   endif()
 
   if(WINDOWS_STORE)

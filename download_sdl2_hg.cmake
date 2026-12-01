@@ -12,6 +12,9 @@ find_package(Git REQUIRED)
 # Posttible Input Vars:
 # <None>
 
+set(SDL2_CMAKE_FLAGS "" CACHE STRING "|-separated list of flags to forward to CMake invocation for SDL2")
+string(REGEX REPLACE "\\|" ";" SDL2_CMAKE_FLAGS_LIST "${SDL2_CMAKE_FLAGS}")
+
 option(WITH_SDL2_WASAPI "Enable WASAPI audio output support for Windows build of SDL2" ON)
 if(WIN32)
     message("== AudioCodecs: WITH_SDL2_WASAPI = ${WITH_SDL2_WASAPI}")
@@ -191,6 +194,7 @@ elseif(USE_LOCAL_SDL2)
             ${ANDROID_FLAGS}
             ${EMSCRIPTEN_FLAGS}
             ${VITA_FLAGS}
+            ${SDL2_CMAKE_FLAGS_LIST}
     )
 
 else()
@@ -217,6 +221,7 @@ else()
             ${ANDROID_FLAGS}
             ${EMSCRIPTEN_FLAGS}
             ${VITA_FLAGS}
+            ${SDL2_CMAKE_FLAGS_LIST}
     )
 
 endif()
