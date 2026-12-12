@@ -1,5 +1,5 @@
 cmake_minimum_required (VERSION 3.2...4.0)
-project(libOPNMIDI VERSION 1.6.2 LANGUAGES C CXX)
+project(libOPNMIDI VERSION 1.6.3 LANGUAGES C CXX)
 
 include(GNUInstallDirs)
 include(CheckCCompilerFlag)
@@ -55,6 +55,8 @@ endif()
 if(NOT CMAKE_ARCHIVE_OUTPUT_DIRECTORY)
     set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
 endif()
+
+add_definitions(-DBW_POINTER_SIZE=${CMAKE_SIZEOF_VOID_P})
 
 #===========================================================================================
 # Strip garbage
